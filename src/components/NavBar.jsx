@@ -16,20 +16,24 @@ export default function NavBar() {
   const links = profile
     ? [
         ['#/', 'Home'],
-        ['/#/dashboard', 'Dashboard'],
-        ['/#/discover', 'Discover'],
-        ['/#/edit-profile', 'My Profile'],
+        ['#/dashboard', 'Dashboard'],
+        ['#/discover', 'Discover'],
+        ['#/edit-profile', 'My Profile'],
       ]
-    : [['#/', 'Home'], ['/#/discover', 'Discover']]
+    : [['#/', 'Home'], ['#/discover', 'Discover']]
 
   const active = (href) => {
-    const target = href.replace(/^#/, '')
+    const target = href.replace(/^\/#?/, '/')
     const current = route.replace(/^#/, '') || '/'
-    return current === target || (target === '/' && current === '')
+    return current === target
   }
 
   const handleSignOut = async () => {
-    if (usingSupabase && auth) await auth.signOut()
+    if (usingSupabase && auth) {
+      await auth.signOut()
+    } else {
+      localStorage.removeItem('skillswap_local_session')
+    }
     window.location.hash = '#/'
     window.location.reload()
   }

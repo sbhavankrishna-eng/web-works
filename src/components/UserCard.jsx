@@ -2,8 +2,8 @@ import { matchProfile } from '../lib/matching.js'
 import { SkillList } from './SkillTag.jsx'
 
 export default function UserCard({ user, viewer, onOpenProfile, onRequest }) {
-  const match = matchProfile(viewer, user)
-  const tierClass = match.score >= 75 ? 'high' : match.score >= 50 ? 'mid' : match.score >= 25 ? 'low' : 'none'
+  const match = viewer ? matchProfile(viewer, user) : null
+  const tierClass = match && match.score >= 75 ? 'high' : match && match.score >= 50 ? 'mid' : match && match.score >= 25 ? 'low' : 'none'
 
   return (
     <article className="card user-card">
@@ -13,10 +13,12 @@ export default function UserCard({ user, viewer, onOpenProfile, onRequest }) {
           <h3>{user.display_name}</h3>
           <p className="muted small">{user.location}</p>
         </div>
+      {match && (
         <div className={`match-badge match-${tierClass}`} title={match.reasons[0]?.title || 'Match score'}>
           <span className="match-num">{match.score}%</span>
           <span className="match-label">match</span>
         </div>
+      )}
       </div>
 
       <div className="user-card-skills">

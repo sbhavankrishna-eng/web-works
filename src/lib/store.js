@@ -5,7 +5,7 @@ import { SAMPLE_USERS } from './sampleData.js'
 // this environment. Same shape as the database tables.
 const LS_KEY = 'skillswap_local_db_v1'
 
-function loadLocal() {
+export function loadLocal() {
   try {
     const raw = localStorage.getItem(LS_KEY)
     if (raw) return JSON.parse(raw)
@@ -15,7 +15,7 @@ function loadLocal() {
   return { profiles: [], requests: [] }
 }
 
-function saveLocal(db) {
+export function saveLocal(db) {
   localStorage.setItem(LS_KEY, JSON.stringify(db))
 }
 

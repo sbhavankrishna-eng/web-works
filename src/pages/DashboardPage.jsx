@@ -4,7 +4,6 @@ import { findMatches, MATCH_GUIDE } from '../lib/matching.js'
 import { updateRequestStatus } from '../lib/store.js'
 import UserCard from '../components/UserCard.jsx'
 import RequestModal from '../components/RequestModal.jsx'
-import { SkillList } from '../components/SkillTag.jsx'
 
 export default function DashboardPage() {
   const { profile, profiles, requests, setRequests, setToast, refreshProfiles } = useApp()
