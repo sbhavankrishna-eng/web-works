@@ -4,11 +4,13 @@ import { findMatches, MATCH_GUIDE } from '../lib/matching.js'
 import { updateRequestStatus } from '../lib/store.js'
 import UserCard from '../components/UserCard.jsx'
 import RequestModal from '../components/RequestModal.jsx'
+import ChatModal from '../components/ChatModal.jsx'
 
 export default function DashboardPage() {
   const { profile, profiles, requests, setRequests, setToast, refreshProfiles } = useApp()
   const [tab, setTab] = useState('matches')
   const [requestFor, setRequestFor] = useState(null)
+  const [chatFor, setChatFor] = useState(null)
   const [busyId, setBusyId] = useState(null)
 
   const matches = useMemo(
@@ -153,24 +155,27 @@ export default function DashboardPage() {
                     {r.message && <p className="small">“{r.message}”</p>}
                     <span className={`status status-${r.status}`}>{r.status}</span>
                   </div>
-                  {r.status === 'pending' && (
-                    <div className="request-actions">
-                      <button
-                        className="btn btn-primary"
-                        disabled={busyId === r.id}
-                        onClick={() => respond(r, 'accepted')}
-                      >
-                        Accept
-                      </button>
-                      <button
-                        className="btn btn-ghost"
-                        disabled={busyId === r.id}
-                        onClick={() => respond(r, 'declined')}
-                      >
-                        Decline
-                      </button>
-                    </div>
-                  )}
+                  <div className="request-actions">
+                    <button className="btn btn-ghost" onClick={() => setChatFor(r)}>Messages</button>
+                    {r.status === 'pending' && (
+                      <>
+                        <button
+                          className="btn btn-primary"
+                          disabled={busyId === r.id}
+                          onClick={() => respond(r, 'accepted')}
+                        >
+                          Accept
+                        </button>
+                        <button
+                          className="btn btn-ghost"
+                          disabled={busyId === r.id}
+                          onClick={() => respond(r, 'declined')}
+                        >
+                          Decline
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
               )
             })
@@ -201,6 +206,9 @@ export default function DashboardPage() {
                     </p>
                     <span className={`status status-${r.status}`}>{r.status}</span>
                   </div>
+                  <div className="request-actions">
+                    <button className="btn btn-ghost" onClick={() => setChatFor(r)}>Messages</button>
+                  </div>
                 </div>
               )
             })
@@ -213,6 +221,14 @@ export default function DashboardPage() {
           other={requestFor}
           onClose={() => setRequestFor(null)}
           onSent={() => setTab('outgoing')}
+        />
+      )}
+
+      {chatFor && (
+        <ChatModal
+          request={chatFor}
+          other={byId.get(chatFor.from_user === profile.id ? chatFor.to_user : chatFor.from_user)}
+          onClose={() => setChatFor(null)}
         />
       )}
     </main>

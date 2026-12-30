@@ -478,6 +478,47 @@ textarea { resize: vertical; }
 }
 .modal-close:hover { background: var(--purple-100); }
 
+/* ---------- chat ---------- */
+.chat-modal { width: min(560px, 100%); display: flex; flex-direction: column; }
+.chat-thread {
+  flex: 1;
+  min-height: 220px;
+  max-height: 46vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--purple-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 14px 0;
+}
+.chat-empty { margin: auto; text-align: center; }
+.chat-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+  animation: rise 0.25s ease;
+}
+.chat-bubble p { margin: 0; }
+.chat-mine {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--purple-600), var(--purple-500));
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.chat-theirs {
+  align-self: flex-start;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+.chat-time { display: block; font-size: 0.68rem; opacity: 0.7; margin-top: 4px; }
+.chat-compose { display: flex; gap: 10px; }
+.chat-compose input { flex: 1; }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed;

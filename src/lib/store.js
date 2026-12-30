@@ -187,6 +187,41 @@ export async function updateRequestStatus(id, status) {
   return db.requests[idx]
 }
 
+/* ---------------- exchange messages ---------------- */
+
+export async function fetchMessages(requestId) {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('exchange_messages')
+      .select('id, request_id, sender_id, body, created_at')
+      .eq('request_id', requestId)
+      .order('created_at', { ascending: true })
+    if (error) throw error
+    return data
+  }
+  const db = loadLocal()
+  return (db.messages || []).filter((m) => m.request_id === requestId)
+}
+
+export async function sendMessage({ request_id, sender_id, body }) {
+  const row = { request_id, sender_id, body: body.trim() }
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('exchange_messages')
+      .insert(row)
+      .select('id, request_id, sender_id, body, created_at')
+      .single()
+    if (error) throw error
+    return data
+  }
+  const db = loadLocal()
+  db.messages = db.messages || []
+  const message = { ...row, id: crypto.randomUUID(), created_at: new Date().toISOString() }
+  db.messages.push(message)
+  saveLocal(db)
+  return message
+}
+
 /* ---------------- auth (only used when Supabase is configured) ---------------- */
 
 export const auth = supabase
