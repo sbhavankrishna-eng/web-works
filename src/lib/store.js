@@ -32,16 +32,21 @@ function sampleProfiles() {
     bio: s.bio,
     teaches: s.teaches,
     learns: s.learns,
+    proficiency: s.proficiency,
+    learning_mode: s.learning_mode,
+    availability: s.availability,
     is_sample: true,
     created_at: new Date().toISOString(),
   }))
 }
 
+const PROFILE_COLUMNS = 'id, display_name, email, location, bio, teaches, learns, proficiency, learning_mode, availability, is_sample, created_at'
+
 export async function fetchProfiles() {
   if (supabase) {
     const { data, error } = await supabase
       .from('profiles')
-      .select('id, display_name, email, location, bio, teaches, learns, is_sample, created_at')
+      .select(PROFILE_COLUMNS)
     if (error) throw error
     return data
   }
@@ -53,7 +58,7 @@ export async function fetchProfileByAuthId(authId) {
   if (supabase) {
     const { data, error } = await supabase
       .from('profiles')
-      .select('id, display_name, email, location, bio, teaches, learns, is_sample, created_at')
+      .select(PROFILE_COLUMNS)
       .eq('auth_id', authId)
       .maybeSingle()
     if (error) throw error
@@ -63,7 +68,7 @@ export async function fetchProfileByAuthId(authId) {
   return db.profiles.find((p) => p.auth_id === authId) || null
 }
 
-export async function createProfile({ display_name, email, location, bio, teaches, learns }) {
+export async function createProfile({ display_name, email, location, bio, teaches, learns, proficiency, learning_mode, availability }) {
   const row = {
     display_name,
     email,
@@ -71,12 +76,15 @@ export async function createProfile({ display_name, email, location, bio, teache
     bio: bio || '',
     teaches: teaches || [],
     learns: learns || [],
+    proficiency: proficiency || 'Intermediate',
+    learning_mode: learning_mode || 'Both',
+    availability: availability || '',
   }
   if (supabase) {
     const { data, error } = await supabase
       .from('profiles')
       .insert(row)
-      .select('id, display_name, email, location, bio, teaches, learns, is_sample, created_at')
+      .select(PROFILE_COLUMNS)
       .single()
     if (error) throw error
     return data
@@ -102,7 +110,7 @@ export async function createProfile({ display_name, email, location, bio, teache
 }
 
 export async function updateProfile(id, fields) {
-  const allowed = ['display_name', 'location', 'bio', 'teaches', 'learns']
+  const allowed = ['display_name', 'location', 'bio', 'teaches', 'learns', 'proficiency', 'learning_mode', 'availability']
   const patch = {}
   for (const key of allowed) if (key in fields) patch[key] = fields[key]
   if (supabase) {
@@ -110,7 +118,7 @@ export async function updateProfile(id, fields) {
       .from('profiles')
       .update(patch)
       .eq('id', id)
-      .select('id, display_name, email, location, bio, teaches, learns, is_sample, created_at')
+      .select(PROFILE_COLUMNS)
       .single()
     if (error) throw error
     return data

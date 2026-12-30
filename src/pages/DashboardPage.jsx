@@ -103,7 +103,8 @@ export default function DashboardPage() {
           ) : (
             <>
               <p className="small muted">{MATCH_GUIDE[matches[0].tier]} Scores come from comparing
-              your teaching and learning lists with every member's.</p>
+              your teaching and learning lists with every member's — a transparent rule-based
+              algorithm, not generative AI.</p>
               <div className="grid-2">
                 {matches.slice(0, 8).map((m) => (
                   <div key={m.user.id} className="match-wrap">

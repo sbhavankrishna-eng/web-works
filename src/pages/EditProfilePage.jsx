@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../context.jsx'
 import { createProfile, updateProfile } from '../lib/store.js'
-import { SKILL_CATEGORIES, ALL_SKILLS } from '../lib/skills.js'
+import { SKILL_CATEGORIES, searchSkills, ALL_SKILLS, PROFICIENCY_LEVELS, LEARNING_MODES } from '../lib/skills.js'
 import { SkillTag } from '../components/SkillTag.jsx'
 
 export default function EditProfilePage({ onboarding = false }) {
@@ -11,6 +11,9 @@ export default function EditProfilePage({ onboarding = false }) {
   const [bio, setBio] = useState(profile?.bio || '')
   const [teaches, setTeaches] = useState(profile?.teaches || [])
   const [learns, setLearns] = useState(profile?.learns || [])
+  const [proficiency, setProficiency] = useState(profile?.proficiency || 'Intermediate')
+  const [learningMode, setLearningMode] = useState(profile?.learning_mode || 'Both')
+  const [availability, setAvailability] = useState(profile?.availability || '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -39,6 +42,9 @@ export default function EditProfilePage({ onboarding = false }) {
           bio: bio.trim(),
           teaches,
           learns,
+          proficiency,
+          learning_mode: learningMode,
+          availability: availability.trim(),
         })
         setProfile(updated)
         setToast('Profile updated.')
@@ -52,6 +58,9 @@ export default function EditProfilePage({ onboarding = false }) {
           bio: bio.trim(),
           teaches,
           learns,
+          proficiency,
+          learning_mode: learningMode,
+          availability: availability.trim(),
         })
         setProfile(created)
         setToast('Welcome to SkillSwap! Your profile is live.')
@@ -103,6 +112,32 @@ export default function EditProfilePage({ onboarding = false }) {
               placeholder="What makes you excited to trade skills?"
             />
           </label>
+          <div className="field-pair">
+            <label>
+              Skill proficiency (for what you teach)
+              <select value={proficiency} onChange={(e) => setProficiency(e.target.value)}>
+                {PROFICIENCY_LEVELS.map((p) => (
+                  <option key={p} value={p}>{p}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Preferred learning mode
+              <select value={learningMode} onChange={(e) => setLearningMode(e.target.value)}>
+                {LEARNING_MODES.map((m) => (
+                  <option key={m} value={m}>{m}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label>
+            Availability (optional)
+            <input
+              value={availability}
+              onChange={(e) => setAvailability(e.target.value)}
+              placeholder="e.g. Weekday evenings, weekends"
+            />
+          </label>
         </div>
 
         <div className="card">
@@ -129,8 +164,11 @@ export default function EditProfilePage({ onboarding = false }) {
 }
 
 function SkillPicker({ selected, onToggle }) {
+  const [query, setQuery] = useState('')
   const [custom, setCustom] = useState('')
   const [customSkills, setCustomSkills] = useState([])
+
+  const categories = searchSkills(query)
 
   const addCustom = () => {
     const s = custom.trim()
@@ -146,7 +184,15 @@ function SkillPicker({ selected, onToggle }) {
 
   return (
     <div>
-      {SKILL_CATEGORIES.map((cat) => (
+      <input
+        type="search"
+        className="skill-search"
+        placeholder="Search skills… (e.g. Python, Photography)"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        aria-label="Search skills"
+      />
+      {categories.map((cat) => (
         <div key={cat.name} className="skill-cat">
           <p className="small heading-label">{cat.name}</p>
           <div className="tag-row">
@@ -163,14 +209,22 @@ function SkillPicker({ selected, onToggle }) {
           </div>
         </div>
       ))}
+      {query.trim() && categories.length === 0 && (
+        <p className="small muted">No catalog skills match “{query}” — add it as your own below.</p>
+      )}
       {customSkills.length > 0 && (
         <div className="skill-cat">
           <p className="small heading-label">Your own skills</p>
           <div className="tag-row">
             {customSkills.map((s) => (
-              <SkillTag key={s} skill={s} kind={selected.includes(s) ? 'teach' : 'neutral'} onRemove={() => {
-                setCustomSkills(customSkills.filter((x) => x !== s))
-              }} />
+              <SkillTag
+                key={s}
+                skill={s}
+                kind={selected.includes(s) ? 'teach' : 'neutral'}
+                onRemove={() => {
+                  setCustomSkills(customSkills.filter((x) => x !== s))
+                }}
+              />
             ))}
           </div>
         </div>

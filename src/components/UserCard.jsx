@@ -32,6 +32,15 @@ export default function UserCard({ user, viewer, onOpenProfile, onRequest }) {
         </div>
       </div>
 
+      {(user.learning_mode || user.availability || user.proficiency) && (
+        <p className="small muted user-card-meta">
+          {user.proficiency && <strong>{user.proficiency}</strong>}
+          {user.proficiency && ' · '}
+          {user.learning_mode || 'Both'} mode
+          {user.availability ? ` · ${user.availability}` : ''}
+        </p>
+      )}
+
       <div className="user-card-actions">
         <button className="btn btn-ghost" onClick={() => onOpenProfile(user)}>
           View profile

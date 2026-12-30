@@ -439,6 +439,10 @@ textarea { resize: vertical; }
 .custom-add { display: flex; gap: 10px; }
 .custom-add input { flex: 1; }
 .save-row { display: flex; justify-content: flex-end; }
+.skill-search { width: 100%; margin-bottom: 18px; }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.user-card-meta { margin: 0 0 14px; }
+.profile-meta { margin-top: 10px; }
 
 /* ---------- modal ---------- */
 .modal-backdrop {
@@ -541,6 +545,7 @@ textarea { resize: vertical; }
   .nav-links a { padding: 6px 0; font-size: 1rem; }
   .user-card-skills { grid-template-columns: 1fr; }
   .user-card-actions { flex-direction: column; }
+  .field-pair { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 40px; }
   .hero-cta .btn { width: 100%; }
   .section { padding: 36px 0; }

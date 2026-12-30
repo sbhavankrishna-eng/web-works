@@ -7,6 +7,16 @@ export const WEIGHTS = {
   categoryExchange: 20, // you learn something in a category they teach
   categoryReverse: 20, // they learn something in a category you teach
   sharedLearning: 15, // you want to learn the same things (buddy potential)
+  modeCompatible: 5, // they can meet in a setting that works for you
+}
+
+export const PROFICIENCY_RANK = { Beginner: 1, Intermediate: 2, Advanced: 3, Expert: 4 }
+
+export function modesCompatible(a, b) {
+  if (!a || !b) return true
+  const A = String(a).toLowerCase()
+  const B = String(b).toLowerCase()
+  return A === 'both' || B === 'both' || A === B
 }
 
 export const MATCH_GUIDE = {
@@ -116,6 +126,25 @@ export function matchProfile(viewer, other) {
     reasons.push({
       title: 'Learning buddies',
       detail: `You both want to learn ${sharedLearning.join(', ')} — progress is easier together.`,
+    })
+  }
+
+  // 4. Practical fit: learning mode and teaching proficiency (bonus on top of skill overlap)
+  if (score > 0 && modesCompatible(viewer.learning_mode, other.learning_mode)) {
+    score += WEIGHTS.modeCompatible
+    const setting = other.learning_mode === 'Both' ? 'online or in person' : other.learning_mode.toLowerCase()
+    reasons.push({
+      title: 'Practical fit',
+      detail: `They work ${setting}, which suits your preferred learning mode${
+        other.availability ? ` (${other.availability})` : ''
+      }.`,
+    })
+  }
+  const teachRank = PROFICIENCY_RANK[other.proficiency] || 2
+  if (exactTeachesViewer.length && teachRank >= 3) {
+    reasons.push({
+      title: `Taught by a ${other.proficiency.toLowerCase()}`,
+      detail: `They rate their ${exactTeachesViewer.join(', ')} skills at ${other.proficiency} level, so you learn from real depth.`,
     })
   }
 

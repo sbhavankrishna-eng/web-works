@@ -9,6 +9,9 @@ export const SAMPLE_USERS = [
     bio: 'Language teacher by day, salsa dancer by night. I love helping people find their voice in a new language.',
     teaches: ['Spanish', 'Salsa Dancing', 'Indian Cooking'],
     learns: ['React', 'Public Speaking'],
+    proficiency: 'Expert',
+    learning_mode: 'Both',
+    availability: 'Weekday evenings',
   },
   {
     id: '11111111-1111-4111-8111-000000000002',
@@ -16,8 +19,11 @@ export const SAMPLE_USERS = [
     email: 'james@skillswap.demo',
     location: 'San Francisco, USA',
     bio: 'Frontend engineer who believes everyone should learn to build for the web. Happy to pair-program over coffee.',
-    teaches: ['React', 'TypeScript', 'UI Design'],
+    teaches: ['React', 'TypeScript', 'UI/UX Design'],
     learns: ['Spanish', 'Guitar'],
+    proficiency: 'Advanced',
+    learning_mode: 'Online',
+    availability: 'Weeknights after 7pm',
   },
   {
     id: '11111111-1111-4111-8111-000000000003',
@@ -27,6 +33,9 @@ export const SAMPLE_USERS = [
     bio: 'Product manager and toastmasters addict. I coach people to speak with confidence — no slides needed.',
     teaches: ['Public Speaking', 'Hindi', 'Yoga'],
     learns: ['Photography', 'TypeScript'],
+    proficiency: 'Expert',
+    learning_mode: 'Both',
+    availability: 'Weekend mornings',
   },
   {
     id: '11111111-1111-4111-8111-000000000004',
@@ -36,6 +45,9 @@ export const SAMPLE_USERS = [
     bio: 'Session guitarist with a home studio. Bring zero knowledge, leave with a chord progression you recorded.',
     teaches: ['Guitar', 'Music Production'],
     learns: ['React', 'Salsa Dancing'],
+    proficiency: 'Advanced',
+    learning_mode: 'Offline',
+    availability: 'Weekday evenings',
   },
   {
     id: '11111111-1111-4111-8111-000000000005',
@@ -45,6 +57,9 @@ export const SAMPLE_USERS = [
     bio: 'Nonna-approved pasta maker and weekend watercolorist. The kitchen is my classroom.',
     teaches: ['Italian', 'Pasta Making', 'Watercolor Painting'],
     learns: ['Yoga', 'Photography'],
+    proficiency: 'Expert',
+    learning_mode: 'Offline',
+    availability: 'Weekends',
   },
   {
     id: '11111111-1111-4111-8111-000000000006',
@@ -54,6 +69,9 @@ export const SAMPLE_USERS = [
     bio: 'Street photographer and taekwondo instructor. I will get you off auto mode on your camera.',
     teaches: ['Korean', 'Taekwondo', 'Photography'],
     learns: ['Guitar', 'Spanish'],
+    proficiency: 'Advanced',
+    learning_mode: 'Both',
+    availability: 'Saturday afternoons',
   },
   {
     id: '11111111-1111-4111-8111-000000000007',
@@ -63,6 +81,9 @@ export const SAMPLE_USERS = [
     bio: 'Surf lifesaver and nutrition coach. Sunshine, salt water and small wins every day.',
     teaches: ['Surfing', 'Swimming', 'Nutrition'],
     learns: ['Italian', 'Watercolor Painting'],
+    proficiency: 'Intermediate',
+    learning_mode: 'Both',
+    availability: 'Early mornings',
   },
   {
     id: '11111111-1111-4111-8111-000000000008',
@@ -71,7 +92,10 @@ export const SAMPLE_USERS = [
     location: 'São Paulo, Brazil',
     bio: 'Backend dev teaching himself design, one swap at a time. Ask me about samba and slow-cooked barbecue.',
     teaches: ['Portuguese', 'Barbecue'],
-    learns: ['React', 'UI Design'],
+    learns: ['React', 'UI/UX Design'],
+    proficiency: 'Intermediate',
+    learning_mode: 'Online',
+    availability: 'Weekday lunches',
   },
   {
     id: '11111111-1111-4111-8111-000000000009',
@@ -81,6 +105,9 @@ export const SAMPLE_USERS = [
     bio: 'Choreographer and home chef. My spice tins are labeled, my playlists are longer than your commute.',
     teaches: ['Bollywood Dance', 'Indian Cooking', 'Meditation'],
     learns: ['Public Speaking', 'Korean'],
+    proficiency: 'Expert',
+    learning_mode: 'Both',
+    availability: 'Weekday evenings',
   },
   {
     id: '11111111-1111-4111-8111-000000000010',
@@ -90,6 +117,9 @@ export const SAMPLE_USERS = [
     bio: 'Chess club captain and amateur brewer. I teach patience — the board and the fermenting bucket both demand it.',
     teaches: ['German', 'Chess', 'Home Brewing'],
     learns: ['Spanish', 'Photography'],
+    proficiency: 'Advanced',
+    learning_mode: 'Both',
+    availability: 'Sunday afternoons',
   },
   {
     id: '11111111-1111-4111-8111-000000000011',
@@ -99,6 +129,9 @@ export const SAMPLE_USERS = [
     bio: 'Pastry chef at a small Marais bakery. Croissants are a science; I teach the recipe and the reasoning.',
     teaches: ['French', 'Patisserie', 'Wine Tasting'],
     learns: ['Yoga', 'React'],
+    proficiency: 'Expert',
+    learning_mode: 'Offline',
+    availability: 'Weekday mornings',
   },
   {
     id: '11111111-1111-4111-8111-000000000012',
@@ -108,5 +141,8 @@ export const SAMPLE_USERS = [
     bio: 'Calligrapher blending Arabic script with modern design. Every letter has a story — come hear a few.',
     teaches: ['Arabic', 'Calligraphy', 'Chess'],
     learns: ['Pasta Making', 'Swimming'],
+    proficiency: 'Advanced',
+    learning_mode: 'Online',
+    availability: 'Weeknights after 8pm',
   },
 ]

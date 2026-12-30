@@ -40,6 +40,11 @@ export default function ProfilePage({ userId }) {
               <span key={c} className="cat-chip">{c}</span>
             ))}
           </div>
+          <p className="small muted profile-meta">
+            {[user.proficiency, `${user.learning_mode || 'Both'} mode`, user.availability]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
         </div>
         {me && match && (
           <div className={`match-badge match-${match.score >= 75 ? 'high' : match.score >= 50 ? 'mid' : match.score >= 25 ? 'low' : 'none'}`}>
